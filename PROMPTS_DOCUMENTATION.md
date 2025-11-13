@@ -615,3 +615,122 @@ Remember your task is not to summarize rather to extract the full solution."""
 
 ---
 
+## Persona Hub Prompts
+
+**Файл:** `camel/prompts/persona_hub.py`
+
+Промты для генерации и связывания персон на основе текста или существующих персон.
+
+### TEXT_TO_PERSONA
+
+**Назначение:** Вывод персоны из предоставленного текста.
+
+**Использование:** Определение типа пользователя, который может взаимодействовать с текстом (читать, писать, лайкать, дизлайкать).
+
+**Параметры:**
+- `action` - действие взаимодействия (read, write, like, dislike)
+- `text` - текст для анализа
+
+```python
+"""
+Who is likely to {action} the following text? Provide a detailed and specific persona description.
+
+Text: {text}
+"""
+```
+
+### PERSONA_TO_PERSONA
+
+**Назначение:** Создание связанных персон на основе существующей персоны.
+
+**Использование:** Описание персон, которые могут иметь близкие отношения с заданной персоной.
+
+**Параметры:**
+- `persona_name` - имя персоны
+- `persona_description` - описание персоны
+
+```python
+"""
+Given the following persona:
+{persona_name}
+{persona_description}
+
+Who is likely to be in a close relationship with this persona? Describe the related personas and their relationships.
+"""
+```
+
+---
+
+## Embedding Generation Prompts
+
+**Файл:** `camel/prompts/generate_text_embedding_data.py`
+
+Промты для генерации данных для обучения текстовых эмбеддингов, основанные на статье "Improving Text Embeddings with Large Language Models".
+
+### GENERATE_TASKS (Embedding)
+
+**Назначение:** Генерация списка синтетических задач для text retrieval.
+
+**Использование:** Создание разнообразных задач поиска текста для тестирования и обучения эмбеддингов.
+
+**Параметры:**
+- `num_tasks` - количество задач для генерации
+
+**Формат вывода:**
+- Нумерованный список Python (1., 2., и т.д.)
+- Каждая задача - одно предложение
+- Без объяснений
+
+```python
+"""You are an expert to brainstorm a list of {num_tasks} potentially useful text retrieval tasks
+Here are a few examples for your reference:
+  - Provided a scientific claim as query, retrieve documents that help verify or refute the claim.
+  - Search for documents that answers a FAQ-style query on children's nutrition.
+Please adhere to the following guidelines:
+  - Specify what the query is, and what the desired documents are.
+  - Each retrieval task should cover a wide range of queries, and should not be too specific.
+Your output should always be a python list of strings starting with `1.`, `2.` etc.
+And each element corresponds to a distinct retrieval task in one sentence.
+Do not explain yourself or output anything else.
+Be creative!"""
+```
+
+### ASSISTANT_PROMPT (Embedding)
+
+**Назначение:** Генерация примеров для задач text retrieval (query, positive document, hard negative document).
+
+**Использование:** Создание синтетических данных для обучения моделей эмбеддингов.
+
+**Параметры:**
+- `task` - задача retrieval
+- `query_type` - тип запроса
+- `query_length` - длина запроса
+- `clarity` - ясность запроса
+- `num_words` - минимальное количество слов в документах
+- `language` - язык запроса и документов
+- `difficulty` - уровень сложности
+
+**Формат вывода:**
+- JSON объект с ключами: user_query, positive_document, hard_negative_document
+
+```python
+"""You have been assigned a retrieval task: {task}
+Your mission is to write one text retrieval example for this task in JSON format. The JSON object must
+contain the following keys:
+  - "user_query": a string, a random user search query specified by the retrieval task.
+  - "positive_document": a string, a relevant document for the user query.
+  - "hard_negative_document": a string, a hard negative document that only appears relevant to the query.
+Please adhere to the following guidelines:
+  - The "user_query" should be {query_type}, {query_length}, {clarity}, and diverse in topic.
+  - All documents must be created independent of the query. Avoid copying the query verbatim.
+It's acceptable if some parts of the "positive_document" are not topically related to the query.
+  - All documents should be at least {num_words} words long.
+  - The "hard_negative_document" contains some useful information, but it should be less useful or comprehensive compared to the "positive_document".
+  - Both the query and documents should be in {language}.
+  - Do not provide any explanation in any document on why it is relevant or not relevant to the query.
+  - Both the query and documents require {difficulty} level education to understand.
+Your output must always be a JSON object only (starting and ending with curly brackets), do not explain yourself or output anything else. Be creative!"""
+```
+
+---
+
