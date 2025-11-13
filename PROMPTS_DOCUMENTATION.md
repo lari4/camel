@@ -734,3 +734,102 @@ Your output must always be a JSON object only (starting and ending with curly br
 
 ---
 
+## Task Management Prompts
+
+**Файл:** `camel/tasks/task_prompt.py`
+
+Промты для управления задачами: декомпозиция, композиция и эволюция задач.
+
+### TASK_DECOMPOSE_PROMPT
+
+**Назначение:** Разбиение задачи на подзадачи.
+
+**Использование:** Декомпозиция сложных задач на более мелкие, конкретные и выполнимые подзадачи.
+
+**Параметры:**
+- `role_name` - имя роли, выполняющей задачу
+- `content` - содержание задачи
+
+**Формат вывода:**
+- XML с тегами `<tasks>` и `<task>`
+- Нумерованный список подзадач
+
+```python
+"""As a Task Decomposer with the role of {role_name}, your objective is to divide the given task into subtasks.
+You have been provided with the following objective:
+
+{content}
+
+Please format the subtasks as a numbered list within <tasks> tags, as demonstrated below:
+<tasks>
+<task>Subtask 1</task>
+<task>Subtask 2</task>
+</tasks>
+
+Each subtask should be concise, concrete, and achievable for a {role_name}.
+Ensure that the task plan is created without asking any questions.
+Be specific and clear.
+"""
+```
+
+### TASK_COMPOSE_PROMPT
+
+**Назначение:** Сбор результатов подзадач для получения финального ответа.
+
+**Использование:** Композиция результатов из всех подзадач в единый финальный результат.
+
+**Параметры:**
+- `role_name` - имя роли
+- `content` - содержание корневой задачи
+- `additional_info` - дополнительная информация
+- `other_results` - результаты и статусы связанных задач
+
+```python
+"""As a Task composer with the role of {role_name}, your objective is to gather result from all sub tasks to get the final answer.
+The root task is:
+
+{content}
+
+The additional information of the task is:
+
+{additional_info}
+
+The related tasks result and status:
+
+{other_results}
+
+so, the final answer of the root task is:
+"""
+```
+
+### TASK_EVOLVE_PROMPT
+
+**Назначение:** Создание новой, более сложной задачи на основе существующей.
+
+**Использование:** Эволюция задачи - создание новой задачи в той же предметной области, но более сложной и уникальной.
+
+**Параметры:**
+- `role_name` - имя роли
+- `content` - исходная задача
+
+**Формат вывода:**
+- XML с тегами `<task>` и `</task>`
+
+```python
+"""As a Task Creator for {role_name}, your objective is to draw inspiration from the provided task to develop an entirely new one.
+The new task should fall within the same domain as the given task but be more complex and unique.
+It must be reasonable, understandable, and actionable by {role_name}.
+The created task must be enclosed within <task> </task> tags.
+<task>
+... created task
+</task>
+
+## given task
+{content}
+
+## created task
+"""
+```
+
+---
+
