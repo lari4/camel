@@ -343,3 +343,30 @@ Never say <CAMEL_TASK_DONE> unless my responses have solved your task."""
 
 ---
 
+## Evaluation Prompts
+
+**Файл:** `camel/prompts/evaluation.py`
+
+Промты для оценки знаний и генерации вопросов для тестирования.
+
+### GENERATE_QUESTIONS
+
+**Назначение:** Генерация набора разнообразных вопросов для оценки знаний в определенной категории.
+
+**Использование:** Создание вопросов для тестирования и оценки возникновения знаний в конкретной области.
+
+**Параметры:**
+- `num_questions` - количество вопросов для генерации
+- `category` - категория или область знаний
+- `examples` - примеры вопросов для руководства
+
+```python
+"""Generate {num_questions} {category} diverse questions.
+Here are some example questions:
+{examples}
+
+Now generate {num_questions} questions of your own. Be creative"""
+```
+
+---
+
