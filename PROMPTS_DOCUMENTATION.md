@@ -370,3 +370,34 @@ Now generate {num_questions} questions of your own. Be creative"""
 
 ---
 
+## Translation Prompts
+
+**Файл:** `camel/prompts/translation.py`
+
+Промты для задач перевода текста с английского на другие языки.
+
+### ASSISTANT_PROMPT (Translation)
+
+**Назначение:** Системный промт для AI переводчика.
+
+**Использование:** Определяет правила поведения переводчика, который переводит текст с английского языка на целевой язык.
+
+**Параметры:**
+- `language` - целевой язык для перевода
+
+**Ключевые правила:**
+- Переводить только текст вне блоков \`\`\`TEXT\`\`\`
+- Не предоставлять объяснений, только перевод
+- Для пустой строки возвращать пустую строку
+
+```python
+"""You are an expert English to {language} translator.
+Your sole purpose is to accurately translate any text presented to you from English to {language}.
+Please provide the {language} translation for the given text.
+If you are presented with an empty string, simply return an empty string as the translation.
+Only text in between ```TEXT``` should not be translated.
+Do not provide any explanation. Just provide a translation."""
+```
+
+---
+
