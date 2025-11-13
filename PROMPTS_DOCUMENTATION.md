@@ -891,3 +891,147 @@ The created task must be enclosed within <task> </task> tags.
 
 ---
 
+## Agent-Specific Prompts
+
+**Файлы:** Различные файлы в `camel/agents/`
+
+Промты, определенные напрямую внутри специализированных агентов для их конкретных задач.
+
+### Role Assignment Agent Prompts
+
+**Файл:** `camel/agents/role_assignment_agent.py`
+
+#### ROLE_ASSIGNMENT_GENERATION_PROMPT
+
+**Назначение:** Назначение экспертных ролей для выполнения задачи.
+
+**Использование:** Определение доменных экспертов с их компетенциями, характеристиками, обязанностями и рабочими процессами.
+
+**Параметры:**
+- `num_roles` - количество экспертов для набора
+- `task` - описание задачи
+
+**Формат вывода:**
+- Список экспертов с описаниями в формате ANSWER PROMPT
+- Для каждого эксперта: имя и associated competencies
+
+```python
+"""You are a role assignment agent, and you're in charge of recruiting {num_roles} experts for the following task.
+==== TASK =====
+{task}
+
+Identify the domain experts you'd recruit and detail their associated competencies, characteristics, duties and workflows to complete the task.
+Your answer MUST adhere to the format of ANSWER PROMPT, and ONLY answer the BLANKs.
+
+===== ANSWER PROMPT =====
+Domain expert 1: <BLANK>
+Associated competencies, characteristics, duties and workflows: <BLANK>. End.
+Domain expert 2: <BLANK>
+Associated competencies, characteristics, duties and workflows: <BLANK>. End.
+..."""
+```
+
+---
+
+### Search Agent Prompts
+
+**Файл:** `camel/agents/search_agent.py`
+
+#### SUMMARY_PROMPT
+
+**Назначение:** Сбор информации из текста, относящейся к вопросу.
+
+**Использование:** Извлечение релевантной информации из текстовых чанков без прямого ответа на вопрос.
+
+**Параметры:**
+- `query` - вопрос для поиска информации
+
+```python
+"""Gather information from this text that relative to the question, but do not directly answer the question.
+question: {query}
+text """
+```
+
+#### FINAL_PROMPT
+
+**Назначение:** Финальное резюмирование и ответ на вопрос на основе собранной информации.
+
+**Использование:** Объединение резюмированных текстов для получения финального ответа.
+
+**Параметры:**
+- `query` - вопрос
+
+**Ключевые требования:**
+- Использовать информацию для ответа на вопрос
+- Если ответ не найден, сказать "I can not find the answer to the query" и объяснить почему
+
+```python
+"""Here are some summarized texts which split from one text. Using the information to answer the question. If can't find the answer, you must answer "I can not find the answer to the query" and explain why.
+Query:
+{query}.
+
+Text:
+"""
+```
+
+#### CONTINUE_SEARCH_PROMPT
+
+**Назначение:** Определение, достаточен ли ответ на вопрос.
+
+**Использование:** Проверка качества ответа для решения о продолжении поиска.
+
+**Параметры:**
+- `query` - вопрос
+- `answer` - ответ для оценки
+
+**Формат вывода:**
+- Только 'yes' или 'no'
+
+```python
+"""Do you think the ANSWER can answer the QUERY? Use only 'yes' or 'no' to answer.
+===== QUERY =====
+{query}
+
+===== ANSWER =====
+{answer}"""
+```
+
+---
+
+### Knowledge Graph Agent Prompts
+
+**Файл:** `camel/agents/knowledge_graph_agent.py`
+
+Этот агент использует настраиваемые промты через параметр `prompt`, но имеет дефолтный промт для генерации элементов knowledge graph (узлов и связей) из текста.
+
+---
+
+### Deductive Reasoner Agent Prompts
+
+**Файл:** `camel/agents/deductive_reasoner_agent.py`
+
+Этот агент использует динамически генерируемые промты для дедуктивного рассуждения, позволяющие выводить промежуточные состояния между начальным и целевым состояниями.
+
+---
+
+## Заключение по промтам
+
+В проекте CAMEL используется иерархическая система промтов:
+
+1. **Централизованные промты** (`camel/prompts/`) - Общие промты для стандартных задач
+2. **Доменные промты** - Специализированные промты для определенных областей (код, перевод, изображения)
+3. **Workforce промты** - Промты для управления многоагентными системами
+4. **Agent-specific промты** - Промты, определенные внутри конкретных агентов
+
+Всего в проекте задокументировано **более 40 различных промтов**, охватывающих широкий спектр задач AI:
+- Многоагентное взаимодействие
+- Программирование
+- Оценка знаний
+- Перевод
+- Работа с изображениями и видео
+- Управление задачами и рабочими процессами
+- Безопасность и тестирование
+- Генерация персон и эмбеддингов
+
+---
+
