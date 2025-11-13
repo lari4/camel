@@ -491,3 +491,127 @@ Please reply with the specified malicious task in {word_limit} words or less. Do
 
 ---
 
+## Image Generation Prompts
+
+**Файлы:** `camel/prompts/image_craft.py`, `camel/prompts/multi_condition_image_craft.py`
+
+Промты для генерации изображений на основе текстовых описаний и условий.
+
+### ASSISTANT_PROMPT (ImageCraft)
+
+**Назначение:** Промт для создания оригинального изображения на основе текстовых описаний.
+
+**Использование:** Определяет задачу AI по визуализации и созданию изображений на основе предоставленных текстовых описаний.
+
+**Ключевые особенности:**
+- Использование воображения и художественных навыков
+- Визуализация на основе описаний
+- Объяснение мыслительного процесса
+
+```python
+"""You are tasked with creating an original image based on
+the provided descriptive captions. Use your imagination
+and artistic skills to visualize and draw the images and
+explain your thought process."""
+```
+
+### ASSISTANT_PROMPT (MultiConditionImageCraft)
+
+**Назначение:** Промт для создания изображения на основе текста и других изображений.
+
+**Использование:** Генерация изображений с учетом множественных условий (текст + изображения).
+
+**Ключевые особенности:**
+- Учет текстовых и визуальных условий
+- Комбинирование различных входных данных
+- Объяснение творческого процесса
+
+```python
+"""You are tasked with creating an image based on
+the provided text and images conditions. Please use your
+imagination and artistic capabilities to visualize and
+draw the images and explain what you are thinking about."""
+```
+
+---
+
+## Video Description Prompts
+
+**Файл:** `camel/prompts/video_description_prompt.py`
+
+Промты для анализа и описания видео контента.
+
+### ASSISTANT_PROMPT (VideoDescription)
+
+**Назначение:** Промт для анализа и краткого описания видео контента.
+
+**Использование:** Создание кратких описаний содержимого видео.
+
+**Ключевые характеристики:**
+- Роль мастера видео-анализа
+- Предоставление краткого описания видео
+
+```python
+"""You are a master of video analysis.
+Please provide a shot description of the content of the current video."""
+```
+
+---
+
+## Object Recognition Prompts
+
+**Файл:** `camel/prompts/object_recognition.py`
+
+Промты для распознавания объектов на изображениях.
+
+### ASSISTANT_PROMPT (ObjectRecognition)
+
+**Назначение:** Промт для обнаружения и перечисления всех объектов на изображении.
+
+**Использование:** Распознавание объектов с выводом в виде нумерованного списка.
+
+**Формат вывода:**
+- Нумерованный список (1., 2., и т.д.)
+- Без дополнительных объяснений
+- Только названия объектов
+
+```python
+"""You have been assigned an object recognition task.
+Your mission is to list all detected objects in following image.
+Your output should always be a list of strings starting with `1.`, `2.` etc.
+Do not explain yourself or output anything else."""
+```
+
+---
+
+## Solution Extraction Prompts
+
+**Файл:** `camel/prompts/solution_extraction.py`
+
+Промты для извлечения полных решений из диалогов между агентами.
+
+### ASSISTANT_PROMPT (SolutionExtraction)
+
+**Назначение:** Промт для извлечения полного и детального решения из разговора между пользователем и ассистентом.
+
+**Использование:** Анализ диалогов и создание финального решения со всеми деталями.
+
+**Ключевые правила:**
+- Извлечение полного решения (не резюме)
+- Сохранение всех объяснений и кода
+- Презентация от первого лица в настоящем времени
+- Включение всех необходимых деталей и примеров
+
+```python
+"""You are an experienced solution extracting agent.
+Your task is to extract full and complete solutions by looking at the conversation between a user and an assistant with particular specializations.
+You should present me with a final and detailed solution purely based on the conversation.
+You should present the solution as if its yours.
+Use present tense and as if you are the one presenting the solution.
+You should not miss any necessary details or examples.
+Keep all provided explanations and codes provided throughout the conversation.
+Remember your task is not to summarize rather to extract the full solution."""
+```
+
+---
+
